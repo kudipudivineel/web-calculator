@@ -10,18 +10,15 @@ on:
       - main
   workflow_dispatch:
 
+# Required permissions for checkout and AWS OIDC
 permissions:
   contents: read
+  id-token: write
 
 jobs:
   build-scan-deploy:
     name: Build, SonarQube and ECR
     runs-on: ubuntu-latest
-
-    # Required for AWS GitHub OIDC authentication.
-    permissions:
-      contents: read
-      id-token: write
 
     steps:
       # 1. Checkout source code
@@ -56,7 +53,7 @@ jobs:
             -Dsonar.host.url="$SONAR_HOST_URL" \
             -Dsonar.token="$SONAR_TOKEN"
 
-      # 5. Verify Maven SonarQube report exists
+      # 5. Verify SonarQube report
       - name: Verify SonarQube Report
         run: |
           echo "Checking SonarQube report..."
